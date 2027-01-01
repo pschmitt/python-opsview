@@ -346,16 +346,16 @@ class Opsview(object):
         return self.__auth_req_get(url, params, verbose=verbose)
 
     @login_required
-    def reload_config(self, async=True, verbose=False):
+    def reload_config(self, asynchronous=True, verbose=False):
         '''
         Initiate a config reload. This may take a while on large installations.
         '''
         # If we're using an API version older than 4.5.0, don't use async
         api_version = float(self.api_version()['api_version'])
         if api_version < 4.5:
-            async = False
+            asynchronous = False
         url = '{}/{}{}'.format(
-            self.rest_url, 'reload', '?asynchronous=1' if async else ''
+            self.rest_url, 'reload', '?asynchronous=1' if asynchronous else ''
         )
         return self.__auth_req_post(url, verbose=verbose)
 
