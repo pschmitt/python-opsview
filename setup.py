@@ -1,7 +1,6 @@
-#!/usr/bin/env python2
-
-from setuptools import setup, find_packages
 import os
+
+from setuptools import find_packages, setup
 
 
 def read(fname):

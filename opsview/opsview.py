@@ -1,19 +1,15 @@
 #!/usr/bin/python
-# coding: utf-8
 
 
-from __future__ import unicode_literals
-from __future__ import absolute_import
-from __future__ import print_function
-from getpass import getpass
-from pprint import pformat
-from functools import partial
 import argparse
 import datetime
 import json
 import logging
-import requests
+from functools import partial
+from getpass import getpass
+from pprint import pformat
 
+import requests
 
 CACHE_VALIDITY = 15  # for how long cache should be active (minutes)
 TOKEN_TIMEOUT = 15  # for how long a session token should be considered active
@@ -52,7 +48,7 @@ def login_required(f):
     return _wrapper
 
 
-class Opsview(object):
+class Opsview:
     '''
     TODO
     '''
@@ -108,7 +104,7 @@ class Opsview(object):
         :rtype: str or unicode
         '''
         url = '{}/{}'.format(self.rest_url, 'login')
-        logger.debug('POST: {}'.format(url))
+        logger.debug(f'POST: {url}')
         r = requests.post(url, json={
                 'username': self.username,
                 'password': self.password
@@ -373,17 +369,17 @@ class Opsview(object):
         total_rows = int(r['summary']['allrows'])
         while page < total_pages:
             page += 1
-            logger.debug('Fetch page {}/{}'.format(page, total_pages))
+            logger.debug(f'Fetch page {page}/{total_pages}')
             results += func(page=page)['list']
         if len(results) != total_rows:
             logger.warning(
-                '{} results were retrieved but the API server explicitely stated '
-                'that there were {}'.format(len(results), total_rows)
+                f'{len(results)} results were retrieved but the API server explicitely stated '
+                f'that there were {total_rows}'
             )
         return results
 
     def get(self, path, page=1, params=None, verbose=False):
-        url = '{}/{}'.format(self.rest_url, path)
+        url = f'{self.rest_url}/{path}'
         # Omit the page attr if the first one is requested. Otherwise we won't
         # be able to retrieve the total number of pages
         if params:
@@ -404,9 +400,9 @@ class Opsview(object):
         pass
 
     def __auth_req(self, method, url, params, verbose=False):
-        logger.debug('{} {}'.format(method, url))
-        logger.debug('HEADERS: {}'.format(self.headers))
-        logger.debug('PARAMS: {}'.format(params))
+        logger.debug(f'{method} {url}')
+        logger.debug(f'HEADERS: {self.headers}')
+        logger.debug(f'PARAMS: {params}')
         # If a GET call is requested, pass the parameters in the URL
         if method == 'GET':
             pargs = {'params': params}
@@ -420,7 +416,7 @@ class Opsview(object):
             r.raise_for_status()
         try:
             return r.json()
-        except:
+        except ValueError:
             logger.warning('JSON DECODE FAILED')
             logger.debug(r.content)
 
@@ -510,7 +506,7 @@ def main():
         password = args.password
     else:
         password = getpass(
-            prompt='Enter password for {}@{}: '.format(args.user, args.host)
+            prompt=f'Enter password for {args.user}@{args.host}: '
         )
     opsview = Opsview(
         host=args.host,
