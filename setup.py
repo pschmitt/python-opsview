@@ -9,10 +9,11 @@ def read(fname):
 
 setup(
     name='opsview',
-    version='0.9.2',
+    version='0.9.3',
     description='Opsview REST API client',
     license='GPLv3',
     long_description=read('README.md'),
+    long_description_content_type='text/markdown',
     author='Philipp Schmitt',
     author_email='philipp@schmitt.co',
     url='https://github.com/pschmitt/python-opsview',
