@@ -10,7 +10,7 @@ def read(fname):
 
 setup(
     name='opsview',
-    version='0.9.0',
+    version='0.9.1',
     description='Opsview REST API client',
     license='GPLv3',
     long_description=read('README.md'),
